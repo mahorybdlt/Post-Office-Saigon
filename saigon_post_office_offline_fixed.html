@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saigon Central Post Office</title>
+  <meta name="description" content="Official-style cultural website for the Saigon Central Post Office, Ho Chi Minh City." />
+  <style>
+    :root{
+      --bg:#f6f2eb;
+      --surface:#fbf8f2;
+      --surface-2:#f1ebe1;
+      --text:#1d1b17;
+      --muted:#676056;
+      --line:#ddd2c2;
+      --accent:#9b7740;
+      --dark:#13181d;
+      --max:1320px;
+      --shadow:0 18px 50px rgba(17,18,19,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      background:var(--bg);
+      color:var(--text);
+      font-family:Arial, Helvetica, sans-serif;
+      line-height:1.6;
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+    }
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%;display:block}
+    .container{width:min(var(--max), calc(100% - 34px)); margin:0 auto}
+    .section{padding:92px 0}
+    .eyebrow{
+      font-size:.78rem;
+      letter-spacing:.16em;
+      text-transform:uppercase;
+      color:var(--accent);
+      font-weight:700;
+      margin-bottom:16px;
+    }
+    h1,h2,h3,h4{
+      margin:0 0 14px;
+      font-family:Georgia, "Times New Roman", serif;
+      font-weight:500;
+      letter-spacing:-.02em;
+    }
+    h1{font-size:clamp(3.1rem, 6vw, 6.4rem); line-height:.95}
+    h2{font-size:clamp(2rem, 3.7vw, 3.8rem); line-height:1.02}
+    h3{font-size:1.45rem; line-height:1.15}
+    p{margin:0 0 14px; color:var(--muted)}
+    .lead{font-size:1.14rem; max-width:760px}
+    .btn{
+      display:inline-flex; align-items:center; justify-content:center; gap:10px;
+      padding:14px 22px; border-radius:999px; font-weight:700; font-size:.96rem;
+      border:1px solid transparent; transition:.2s ease; cursor:pointer;
+    }
+    .btn-primary{background:#fff; color:#181613; border-color:#fff}
+    .btn-secondary{background:transparent; color:#fff; border-color:rgba(255,255,255,.28)}
+    .btn-dark{background:var(--dark); color:#fff; border-color:var(--dark)}
+    header{
+      position:fixed; inset:0 0 auto 0; z-index:100;
+      background:rgba(19,24,29,.18); border-bottom:1px solid rgba(255,255,255,.08);
+      backdrop-filter:blur(10px); transition:.25s ease;
+    }
+    header.scrolled{background:rgba(248,244,237,.92); border-bottom:1px solid rgba(221,210,194,.9)}
+    .nav{
+      min-height:82px; display:flex; align-items:center; justify-content:space-between; gap:26px;
+    }
+    .brand{display:flex; align-items:center; gap:14px; color:#fff; font-weight:700}
+    .brand-mark{
+      width:46px; height:46px; border-radius:50%; display:grid; place-items:center;
+      background:radial-gradient(circle at 30% 30%, #ead9b2, #a98345); color:#fff;
+      box-shadow:0 10px 24px rgba(0,0,0,.18); font-size:1rem;
+    }
+    .brand-text{line-height:1.15; font-size:1rem}
+    .brand-text small{
+      display:block; margin-top:3px; font-size:.72rem; letter-spacing:.12em;
+      text-transform:uppercase; color:rgba(255,255,255,.7);
+    }
+    .nav-links{display:flex; gap:22px; align-items:center; flex-wrap:wrap; justify-content:flex-end}
+    .nav-links a{color:#fff; font-size:.94rem; font-weight:600; position:relative}
+    .nav-links a::after{
+      content:""; position:absolute; left:0; right:0; bottom:-6px; height:1px;
+      background:currentColor; transform:scaleX(0); transform-origin:left; transition:.22s ease; opacity:.8;
+    }
+    .nav-links a:hover::after{transform:scaleX(1)}
+    header.scrolled .brand, header.scrolled .nav-links a{color:#1d1b17}
+    header.scrolled .brand small{color:#6d655a}
+
+    .hero{
+      min-height:100vh; position:relative; color:#fff; overflow:hidden;
+      background:#0f1418;
+    }
+    .hero-video{
+      position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:0;
+    }
+    .hero::before{
+      content:""; position:absolute; inset:0;
+      background:
+        linear-gradient(180deg, rgba(8,12,16,.30) 0%, rgba(8,12,16,.60) 48%, rgba(8,12,16,.80) 100%),
+        linear-gradient(110deg, rgba(8,12,16,.72) 12%, rgba(8,12,16,.18) 56%, rgba(8,12,16,.64) 100%);
+      z-index:1;
+    }
+    .hero::after{
+      content:""; position:absolute; left:0; right:0; bottom:0; height:180px;
+      background:linear-gradient(to top, rgba(246,242,235,1), transparent);
+      z-index:2;
+    }
+    .hero-inner{
+      position:relative; z-index:3; min-height:100vh; display:grid; align-items:end; padding:150px 0 110px;
+    }
+    .hero-grid{display:grid; grid-template-columns:1.12fr .88fr; gap:36px; align-items:end}
+    .hero-copy .eyebrow{color:#dec48a}
+    .hero-copy p{color:rgba(255,255,255,.86); max-width:760px; font-size:1.08rem}
+    .hero-actions{display:flex; gap:14px; flex-wrap:wrap; margin-top:28px}
+    .hero-side{display:grid; gap:18px}
+    .info-card{
+      background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.16);
+      border-radius:28px; padding:26px; backdrop-filter:blur(16px); box-shadow:0 20px 60px rgba(0,0,0,.14);
+    }
+    .info-card h3{
+      font-family:Arial, Helvetica, sans-serif; font-size:.85rem; letter-spacing:.14em;
+      text-transform:uppercase; color:#e9d5a4; margin-bottom:12px;
+    }
+    .info-lines{display:grid; gap:14px}
+    .info-line strong{
+      display:block; font-size:.75rem; letter-spacing:.12em; text-transform:uppercase;
+      color:rgba(255,255,255,.62); margin-bottom:4px;
+    }
+    .info-line span{color:#fff; font-weight:600}
+
+    .home-grid{display:grid; grid-template-columns:1.08fr .92fr; gap:34px; align-items:start}
+    .panel{
+      background:var(--surface); border:1px solid var(--line); border-radius:30px;
+      padding:34px; box-shadow:var(--shadow);
+    }
+    .panel-dark{
+      background:linear-gradient(180deg, #1a232b 0%, #12181d 100%);
+      border-radius:30px; padding:34px; box-shadow:var(--shadow); color:#fff;
+    }
+    .panel-dark p{color:rgba(255,255,255,.76)}
+    .feature{padding:18px 0; border-top:1px solid rgba(221,210,194,.85)}
+    .feature:first-child{border-top:0; padding-top:8px}
+    .feature strong{display:block; color:var(--text); font-size:1.02rem; margin-bottom:6px}
+    .panel-dark .feature{border-top:1px solid rgba(255,255,255,.10)}
+    .panel-dark .feature strong{color:#fff}
+
+    .split{display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:30px}
+    .visual{
+      position:relative; min-height:360px; border-radius:24px; overflow:hidden;
+      background-size:cover; background-position:center; box-shadow:var(--shadow); border:1px solid var(--line);
+    }
+    .visual::before{
+      content:""; position:absolute; inset:0; background:linear-gradient(to top, rgba(10,12,14,.62), transparent 55%);
+    }
+    .visual span{position:absolute; left:20px; bottom:18px; color:#fff; font-weight:700; z-index:1}
+
+    .visit-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:30px}
+    .visit-card{
+      background:var(--surface); border:1px solid var(--line); border-radius:26px;
+      padding:28px; box-shadow:var(--shadow);
+    }
+    .visit-card .label{
+      font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:10px;
+    }
+
+    .wide-banner{
+      margin-top:32px; border-radius:32px; overflow:hidden; border:1px solid var(--line); box-shadow:var(--shadow);
+      display:grid; grid-template-columns:1.1fr .9fr; min-height:430px; background:var(--surface);
+    }
+    .wide-banner-copy{padding:44px; display:flex; flex-direction:column; justify-content:center}
+    .wide-banner-image{
+      background:
+        linear-gradient(to top, rgba(12,14,15,.25), rgba(12,14,15,.05)),
+        url('portrait.jpg') center/cover no-repeat;
+    }
+
+    .cards-3{display:grid; grid-template-columns:repeat(3,1fr); gap:22px; margin-top:28px}
+    .simple-card{
+      background:var(--surface); border:1px solid var(--line); border-radius:24px;
+      padding:26px; box-shadow:var(--shadow);
+    }
+
+    .news-layout{display:grid; grid-template-columns:1.1fr .9fr; gap:26px; margin-top:28px}
+    .news-main{
+      min-height:420px; border-radius:28px; overflow:hidden; position:relative; box-shadow:var(--shadow);
+      border:1px solid var(--line);
+      background:
+        linear-gradient(to top, rgba(11,13,15,.78), rgba(11,13,15,.20)),
+        url('map.png') center/cover no-repeat;
+    }
+    .news-main-copy{position:absolute; left:30px; right:30px; bottom:28px; color:#fff}
+    .news-list{display:grid; gap:18px}
+    .news-item{
+      background:var(--surface); border:1px solid var(--line); border-radius:22px;
+      padding:22px; box-shadow:var(--shadow);
+    }
+    .news-item .type{
+      font-size:.76rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent); font-weight:700; margin-bottom:8px;
+    }
+
+    .faq-wrap{display:grid; gap:14px; margin-top:26px}
+    .faq-item{
+      background:var(--surface); border:1px solid var(--line); border-radius:22px;
+      overflow:hidden; box-shadow:0 8px 24px rgba(17,18,19,.04);
+    }
+    .faq-question{
+      width:100%; border:0; background:transparent; text-align:left; padding:20px 22px;
+      font-size:1rem; font-weight:700; color:var(--text); display:flex; justify-content:space-between; align-items:center; cursor:pointer;
+    }
+    .faq-answer{display:none; padding:0 22px 20px; color:var(--muted)}
+    .faq-item.active .faq-answer{display:block}
+    .plus{transition:.2s ease; font-size:1.25rem}
+    .faq-item.active .plus{transform:rotate(45deg)}
+
+    .contact-grid{display:grid; grid-template-columns:.94fr 1.06fr; gap:24px; margin-top:28px}
+    .contact-box{
+      background:var(--surface); border:1px solid var(--line); border-radius:26px;
+      padding:28px; box-shadow:var(--shadow);
+    }
+    .contact-line{padding:14px 0; border-top:1px solid var(--line)}
+    .contact-line:first-of-type{border-top:0; padding-top:0}
+    .contact-box input,.contact-box textarea{
+      width:100%; padding:15px 16px; border-radius:16px; border:1px solid #daccbb;
+      background:#fff; font:inherit; color:var(--text); margin:8px 0 14px;
+    }
+    .contact-box textarea{min-height:150px; resize:vertical}
+    .note{
+      margin-top:16px; padding:14px 16px; border-radius:16px;
+      background:#f3ebdc; border:1px solid #e0d2bb; color:#6b5b3f; font-size:.94rem; font-weight:600;
+    }
+
+    .map-shell{
+      margin-top:28px; overflow:hidden; border-radius:28px; border:1px solid var(--line);
+      box-shadow:var(--shadow); background:#fff;
+    }
+    .map-shell img{width:100%; height:auto; display:block}
+
+    footer{
+      margin-top:90px; background:linear-gradient(180deg, #151b20 0%, #0f1418 100%);
+      color:#fff; padding:64px 0 34px; position:relative; overflow:hidden;
+    }
+    footer::before{
+      content:""; position:absolute; width:360px; height:360px; right:-120px; top:-100px;
+      border-radius:50%; background:radial-gradient(circle, rgba(155,119,64,.22), transparent 70%);
+    }
+    .footer-grid{
+      position:relative; z-index:1; display:grid; grid-template-columns:1.2fr .8fr .8fr; gap:28px;
+    }
+    footer h3, footer h4{color:#fff}
+    footer p, footer a, footer li{color:#d2dae1}
+    footer ul{list-style:none; padding:0; margin:0}
+    footer li{margin:10px 0}
+    .footer-note{
+      position:relative; z-index:1; margin-top:24px; padding-top:18px;
+      border-top:1px solid rgba(255,255,255,.10); color:#96a2ae; font-size:.92rem;
+    }
+
+    @media (max-width: 1100px){
+      .hero-grid,.home-grid,.wide-banner,.news-layout,.contact-grid,.footer-grid{grid-template-columns:1fr}
+      .visit-grid,.cards-3,.split{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 760px){
+      .container{width:min(var(--max), calc(100% - 22px))}
+      .nav{align-items:flex-start; padding:14px 0}
+      .nav-links{gap:12px}
+      .hero-inner{padding:126px 0 96px}
+      .section{padding:74px 0}
+      .visit-grid,.cards-3,.split{grid-template-columns:1fr}
+      h1{font-size:2.85rem}
+      .panel,.panel-dark,.visit-card,.simple-card,.contact-box,.wide-banner-copy{padding:24px}
+    }
+  </style>
+</head>
+<body>
+  <header id="siteHeader">
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <div class="brand-mark">✉</div>
+        <div class="brand-text">
+          Saigon Central Post Office
+          <small>Ho Chi Minh City</small>
+        </div>
+      </a>
+      <nav class="nav-links">
+        <a href="#visit">Visit</a>
+        <a href="#explore">Explore</a>
+        <a href="#history">History</a>
+        <a href="#news">News</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+        <a href="#map">Map</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <video class="hero-video" autoplay muted loop playsinline poster="facade.jpg">
+        <source src="post-office-video.mp4" type="video/mp4">
+      </video>
+
+      <div class="container hero-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">Heritage site · District 1</div>
+            <h1>Saigon Central<br>Post Office</h1>
+            <p class="lead">
+              Built between 1886 and 1891, the Saigon Central Post Office remains one of Ho Chi Minh City’s most recognizable historic landmarks and one of Southeast Asia’s oldest functioning post offices.
+            </p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" href="#visit">Prepare your visit</a>
+              <a class="btn btn-secondary" href="#explore">Discover the site</a>
+            </div>
+          </div>
+
+          <div class="hero-side">
+            <div class="info-card">
+              <h3>Today at the Post Office</h3>
+              <div class="info-lines">
+                <div class="info-line">
+                  <strong>Opening hours</strong>
+                  <span>7:00 AM – 5:00 PM weekdays · until 6:00 PM on weekends</span>
+                </div>
+                <div class="info-line">
+                  <strong>Admission</strong>
+                  <span>Free entry</span>
+                </div>
+                <div class="info-line">
+                  <strong>Location</strong>
+                  <span>2 Công xã Paris, District 1, Ho Chi Minh City</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-card">
+              <h3>Nearby landmarks</h3>
+              <div class="info-lines">
+                <div class="info-line">
+                  <strong>Just beside</strong>
+                  <span>Notre-Dame Cathedral Basilica of Saigon</span>
+                </div>
+                <div class="info-line">
+                  <strong>Within walking distance</strong>
+                  <span>Book Street, Independence Palace, Nguyen Hue area</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore" class="section">
+      <div class="container home-grid">
+        <div class="panel">
+          <div class="eyebrow">Explore</div>
+          <h2>A civic building, a heritage landmark, a place still in use.</h2>
+          <p class="lead">
+            More than a photo stop, the post office is part of the daily life of the city while preserving the atmosphere of late nineteenth-century Saigon.
+          </p>
+          <div class="feature">
+            <strong>The interior hall</strong>
+            Its vaulted ceiling, iron framework and long central aisle create one of the most memorable interiors in the city.
+          </div>
+          <div class="feature">
+            <strong>Historic details</strong>
+            Large period maps and architectural ornament give the building its distinctive identity.
+          </div>
+          <div class="feature">
+            <strong>A living place</strong>
+            Visitors can still buy stamps, send postcards and observe the site as an active post office.
+          </div>
+        </div>
+
+        <div class="panel-dark">
+          <div class="eyebrow" style="color:#dfc48a">Highlights</div>
+          <h2 style="color:#fff">What makes the visit memorable</h2>
+          <div class="feature">
+            <strong>Architecture</strong>
+            A major example of colonial-era design in central Ho Chi Minh City.
+          </div>
+          <div class="feature">
+            <strong>Atmosphere</strong>
+            A calm and elegant stop in the middle of a dense and fast-moving city center.
+          </div>
+          <div class="feature">
+            <strong>Location</strong>
+            Easy to combine with some of the city’s most visited landmarks in one walking route.
+          </div>
+        </div>
+      </div>
+
+      <div class="container split">
+        <div class="visual" style="background-image:url('facade.jpg');">
+          <span>Main façade</span>
+        </div>
+        <div class="visual" style="background-image:url('interieur.jpg');">
+          <span>The central hall</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section" style="background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="eyebrow">Visit</div>
+        <h2>Prepare your visit</h2>
+        <p class="lead">
+          The Saigon Central Post Office is easy to visit and naturally fits into a half-day discovery of central District 1.
+        </p>
+
+        <div class="visit-grid">
+          <div class="visit-card">
+            <div class="label">Opening hours</div>
+            <h3>Daily access</h3>
+            <p>Monday to Friday: <strong>7:00 AM – 5:00 PM</strong></p>
+            <p>Saturday and Sunday: <strong>7:00 AM – 6:00 PM</strong></p>
+          </div>
+
+          <div class="visit-card">
+            <div class="label">Admission</div>
+            <h3>Free entry</h3>
+            <p>The building can be visited without an admission ticket. Postal services and souvenirs are available on site.</p>
+          </div>
+
+          <div class="visit-card">
+            <div class="label">Recommended visit</div>
+            <h3>20 to 40 minutes</h3>
+            <p>Most visitors stop briefly, often combining the site with Notre-Dame Cathedral and nearby landmarks.</p>
+          </div>
+        </div>
+
+        <div class="wide-banner">
+          <div class="wide-banner-copy">
+            <div class="eyebrow">Visitor information</div>
+            <h2>Before you arrive</h2>
+            <p>
+              Early morning is usually the best time to visit for a quieter experience and softer light. Photography is commonly part of the visit, and many travelers choose to send postcards directly from the building.
+            </p>
+            <div style="margin-top:12px;">
+              <a class="btn btn-dark" href="#map">Find the location</a>
+            </div>
+          </div>
+          <div class="wide-banner-image"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="history" class="section">
+      <div class="container">
+        <div class="eyebrow">History</div>
+        <h2>An enduring part of the city’s architectural memory</h2>
+        <div class="cards-3">
+          <div class="simple-card">
+            <h3>1886</h3>
+            <p>Construction begins during the French colonial period as Saigon’s administrative and communication infrastructure expands.</p>
+          </div>
+          <div class="simple-card">
+            <h3>1891</h3>
+            <p>The building is completed and becomes one of the key public service buildings of the city.</p>
+          </div>
+          <div class="simple-card">
+            <h3>Today</h3>
+            <p>More than 130 years later, it remains both a working post office and a major cultural landmark in Ho Chi Minh City.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="news" class="section" style="background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="eyebrow">News</div>
+        <h2>From the post office</h2>
+
+        <div class="news-layout">
+          <article class="news-main">
+            <div class="news-main-copy">
+              <div class="eyebrow" style="color:#dfc48a">Feature</div>
+              <h3 style="color:#fff; font-size:2rem;">A landmark at the heart of a historic walking route</h3>
+              <p style="color:rgba(255,255,255,.84); max-width:620px;">
+                The Saigon Central Post Office can be visited as part of a compact route that includes Notre-Dame Cathedral, Book Street and nearby central sites.
+              </p>
+            </div>
+          </article>
+
+          <div class="news-list">
+            <article class="news-item">
+              <div class="type">Visitor notice</div>
+              <h3>Best time to visit</h3>
+              <p>Early morning and late afternoon generally offer the most comfortable visiting conditions and better light for photography.</p>
+            </article>
+
+            <article class="news-item">
+              <div class="type">On site</div>
+              <h3>Postcards and souvenirs</h3>
+              <p>Visitors can still buy postcards and stamps inside the building and send mail directly from the post office.</p>
+            </article>
+
+            <article class="news-item">
+              <div class="type">Around the site</div>
+              <h3>Central District 1 access</h3>
+              <p>The post office is located in one of the easiest parts of the city to explore on foot.</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="eyebrow">FAQ</div>
+        <h2>Frequently asked questions</h2>
+
+        <div class="faq-wrap">
+          <div class="faq-item active">
+            <button class="faq-question">Is there an entrance fee?<span class="plus">+</span></button>
+            <div class="faq-answer">No. Entry to the Saigon Central Post Office is free.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Is it still an active post office?<span class="plus">+</span></button>
+            <div class="faq-answer">Yes. The site continues to operate as a working post office while welcoming visitors.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">Can I take photographs inside?<span class="plus">+</span></button>
+            <div class="faq-answer">Yes. Photography is commonly part of the visit. Visitors should remain respectful of staff and service counters.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">How much time should I plan for the visit?<span class="plus">+</span></button>
+            <div class="faq-answer">Most visitors spend between 20 and 40 minutes on site, especially when the visit is combined with nearby attractions.</div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">What can I see nearby?<span class="plus">+</span></button>
+            <div class="faq-answer">The post office is located beside Notre-Dame Cathedral and close to Book Street, Independence Palace and the wider District 1 center.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section" style="background:var(--surface-2); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+      <div class="container">
+        <div class="eyebrow">Contact</div>
+        <h2>Contact and visitor information</h2>
+
+        <div class="contact-grid">
+          <div class="contact-box">
+            <h3>Information</h3>
+            <div class="contact-line">
+              <strong>Address</strong>
+              <p>2 Công xã Paris, District 1, Ho Chi Minh City, Vietnam</p>
+            </div>
+            <div class="contact-line">
+              <strong>Email</strong>
+              <p>visitors@saigoncentralpostoffice.vn</p>
+            </div>
+            <div class="contact-line">
+              <strong>Phone</strong>
+              <p>+84 (0)28 3822 1677</p>
+            </div>
+            <div class="note">
+              Contact details and form are presented here as part of an official-style academic website concept.
+            </div>
+          </div>
+
+          <div class="contact-box">
+            <h3>Send a message</h3>
+            <form onsubmit="event.preventDefault(); alert('Demo only: this form is part of the academic website concept.');">
+              <label for="name">Full name</label>
+              <input id="name" type="text" placeholder="Your full name" required>
+
+              <label for="email">Email address</label>
+              <input id="email" type="email" placeholder="your@email.com" required>
+
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Write your message here"></textarea>
+
+              <button class="btn btn-dark" type="submit">Submit</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="map" class="section">
+      <div class="container">
+        <div class="eyebrow">Map</div>
+        <h2>Locate the Saigon Central Post Office</h2>
+        <p class="lead">
+          The post office is located in the heart of District 1, one of the most walkable and frequently visited parts of Ho Chi Minh City.
+        </p>
+
+        <div class="map-shell">
+          <img src="map.png" alt="Map showing the location of Saigon Central Post Office">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <h3>Saigon Central Post Office</h3>
+        <p>
+          Official-style cultural website concept created for an academic project, inspired by the editorial structure of major museum websites.
+        </p>
+      </div>
+
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="#visit">Prepare your visit</a></li>
+          <li><a href="#explore">Discover the site</a></li>
+          <li><a href="#history">History</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Information</h4>
+        <ul>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#map">Map</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-note">
+      Educational concept only. Built as a single HTML file to be opened directly in a browser.
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('siteHeader');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    });
+
+    document.querySelectorAll('.faq-question').forEach(button => {
+      button.addEventListener('click', () => {
+        button.parentElement.classList.toggle('active');
+      });
+    });
+  </script>
+</body>
+</html>
